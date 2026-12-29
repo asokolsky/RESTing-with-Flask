@@ -93,7 +93,15 @@ def api_animal(id: str) -> Union[Response, Tuple[Any, int]]:
         return error400('Not implemented yet')
 
     assert request.method == 'PATCH'
-    return error400('Not implemented yet')
+    patch = request.get_json(silent=True)
+    if not isinstance(patch, dict):
+        return error400('An animal patch must be a JSON object.')
+    if 'id' in patch and patch['id'] != id:
+        return error400('The animal id cannot be changed or removed.')
+
+    updated = dataset.merge_patch(dat, patch)
+    dataset.theAnimals.put(id, updated)
+    return jsonify(updated)
 
 
 @app.route('/api/v1/_conf', methods=['GET'])

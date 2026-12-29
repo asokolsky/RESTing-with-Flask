@@ -1,6 +1,20 @@
 from typing import Any, Dict
 
 
+def merge_patch(target: Any, patch: Any) -> Any:
+    """Apply a JSON Merge Patch (RFC 7386) without modifying the target."""
+    if not isinstance(patch, dict):
+        return patch
+
+    result = target.copy() if isinstance(target, dict) else {}
+    for key, value in patch.items():
+        if value is None:
+            result.pop(key, None)
+        else:
+            result[key] = merge_patch(result.get(key), value)
+    return result
+
+
 class DataSet:
     '''
     Class to represent in-memory collection of objects
