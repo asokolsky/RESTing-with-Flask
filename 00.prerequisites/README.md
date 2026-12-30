@@ -59,31 +59,26 @@ sudo apt install python3 python3-venv python3-pip python3-flask
 
 ## Virtual Environment Setup
 
-Virtual environment ensures isolation from the global system configuration.
-Read about it here: https://docs.python-guide.org/dev/virtualenvs/
+A virtual environment keeps the packages used by the examples separate
+from the Python packages installed by your operating system. Start in the
+repository root and create the environment once.
 
-I am not using virtual environment for this project.
-Feel free to use it though.
-It is especially beneficial if you intend to pack the service into a Docker container:
-
-```
-alex@latitude7490:~/Projects/RESTing-with-Flask/02.rest/farm/ > python3 -m venv venv
-alex@latitude7490:~/Projects/RESTing-with-Flask/02.rest/farm/ > source ./venv/bin/activate
-(venv) alex@latitude7490:~/Projects/RESTing-with-Flask/02.rest/farm/ > pip3 install flask requests
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install flask requests
+python -m flask --version
 ```
 
-Alternatively, if there is a requirements.txt available you can use `pip3 install -r requirements.txt` instead of `pip3 install flask requests`.
+The first Flask example uses Flask for the server and Requests for its client.
+In each new terminal, activate the existing environment again with
+`source .venv/bin/activate` from the repository root. Run `deactivate`
+when you are finished. The environment will still be there next time.
 
+## System-wide Flask installation
 
-After you download all the packages (if you did not already have requirements.txt):
-
-```
-alex@latitude7490:~/Projects/RESTing-with-Flask/02.rest/farm/ > pip3 freeze > requirements.txt
-```
-
-## Flask Installation
-
-Once you have python3 installed and your virtual environment activated (if using), installing flask is easy:
+If you installed Flask in the virtual environment, skip this alternative
+and continue to [Starting with Flask](../01.flask/README.md).
 
 ```bash
 alex@latitude:~/Projects/RESTing-with-Flask$ flask
